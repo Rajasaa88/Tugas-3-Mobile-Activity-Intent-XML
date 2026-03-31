@@ -13,6 +13,8 @@ class ProfileActivity : AppCompatActivity() {
         val tvHasilNama = findViewById<TextView>(R.id.tvHasilNama)
         val tvHasilNim = findViewById<TextView>(R.id.tvHasilNim)
         val tvHasilProdi = findViewById<TextView>(R.id.tvHasilProdi)
+        val tvHasilGender = findViewById<TextView>(R.id.tvHasilGender)
+        val tvHasilHobi = findViewById<TextView>(R.id.tvHasilHobi)
 
         val user = if (Build.VERSION.SDK_INT >= 33) {
             intent.getParcelableExtra("EXTRA_USER", User::class.java)
@@ -22,9 +24,11 @@ class ProfileActivity : AppCompatActivity() {
         }
 
         if (user != null) {
-            tvHasilNama.text = user.nama
-            tvHasilNim.text = user.nim
-            tvHasilProdi.text = user.prodi
+            tvHasilNama.text = "Nama: ${user.nama}"
+            tvHasilNim.text = "NIM: ${user.nim}"
+            tvHasilProdi.text = "Program Studi: ${user.prodi}"
+            tvHasilGender.text = "Jenis Kelamin: ${user.gender}"
+            tvHasilHobi.text = "Hobi: ${user.hobi}" // Comma-separated hobi string
         }
     }
 }
